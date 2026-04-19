@@ -10,9 +10,15 @@
 
 	let { id, label, children }: Props = $props();
 
-	function handleClick(e) {
-		if (e.target.id === id) {
-			e.currentTarget.close();
+	function handleClick(event: MouseEvent) {
+		const { target, currentTarget } = event;
+
+		if (currentTarget === null || target === null) {
+			return;
+		}
+
+		if ((target as HTMLButtonElement).id === id) {
+			(currentTarget as HTMLDialogElement).close();
 		}
 	}
 </script>
